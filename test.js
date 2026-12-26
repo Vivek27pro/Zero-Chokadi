@@ -48,3 +48,30 @@ async function test(count){
   console.log(count,'players passed')
 }
 ;(async()=>{for(let n=2;n<=10;n++)await test(n)})()
+
+const {botMove}=require('./rules')
+const threat=fresh(2)
+for(const i of [0,4,1])play(threat,i)
+assert.equal(botMove(threat,'Medium'),2)
+assert.equal(threat.cells[botMove(threat,'Easy')],null)
+const attack=fresh(2)
+for(const i of [0,3,1,4,8])play(attack,i)
+assert.equal(botMove(attack,'Medium'),5)
+assert.equal(botMove(attack,'Hard'),5)
+function checkHard(s){
+  if(s.done){
+    assert.equal(s.scores[0],0)
+    return 1
+  }
+  const before=JSON.stringify(s)
+  const choices=s.turn===1?[botMove(s,'Hard')]:s.cells.map((_,i)=>i).filter(i=>s.cells[i]===null)
+  assert.equal(JSON.stringify(s),before)
+  let paths=0
+  for(const i of choices){
+    const copy={...s,cells:s.cells.slice(),scores:s.scores.slice()}
+    assert(play(copy,i))
+    paths+=checkHard(copy)
+  }
+  return paths
+}
+console.log('Hard bot paths without a loss:',checkHard(fresh(2))+checkHard(fresh(2,2)))

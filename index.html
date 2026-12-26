@@ -10,17 +10,24 @@
 <main>
 <section id="home">
 <div class="hero">
-<small>✦ &nbsp; MULTIPLAYER &nbsp; / &nbsp; 2–10 PLAYERS</small>
+<small>✦ &nbsp; SOLO &nbsp; / &nbsp; 2–10 PLAYERS</small>
 <h1>Zero<br><em>Chokadi</em></h1>
-<p>Three in a row wins. Play together on one screen or invite friends on your Wi-Fi.</p>
+<p>Three in a row wins. Challenge the computer, share a screen or invite friends on your Wi-Fi.</p>
 <div class="art" aria-hidden="true"><i>×</i><i>○</i><i>△</i><i>✦</i></div>
 </div>
 <div class="panel">
-<nav><button data-mode="create">Create room</button><button data-mode="join">Join room</button><button data-mode="local">Local</button></nav>
+<nav><button data-mode="create">Create room</button><button data-mode="join">Join room</button><button data-mode="local">Local</button><button data-mode="solo">Solo</button></nav>
 <form>
 <h2 id="title"></h2>
 <label id="identity">Your name<input id="name" maxlength="16" autocomplete="nickname" placeholder="Enter your name"></label>
 <label id="codeLabel">Room code<input id="code" maxlength="6" pattern="[a-fA-F0-9]{6}" placeholder="A1B2C3"></label>
+<div id="difficulty" hidden>
+  Difficulty
+  <div id="levels">
+    <button type="button">Easy</button><button type="button">Medium</button><button type="button">Hard</button>
+  </div>
+  <p id="strategy"></p>
+</div>
 <div id="picker">Players<div id="counts"></div><p id="hint"></p></div>
 <button class="primary" id="submit"></button>
 <p id="offline" hidden>For Wi-Fi rooms, open this folder in VS Code, press F5 and use the Wi-Fi address printed in Terminal.</p>
@@ -39,6 +46,6 @@
 <p id="error" role="alert"></p>
 <button id="leave" hidden>← Leave room</button>
 </main>
-<dialog><h2>How to play</h2><p>Take turns placing your symbol on an empty square. Connect three horizontally, vertically or diagonally to score a point. A full board with no winner is a draw. The starting player rotates each round.</p><p>Choose Local to pass one device around. For Wi-Fi, open the same server address on every device. Create a room, share the code and start when everyone joins.</p><button class="primary" id="close">Got it</button></dialog>
+<dialog><h2>How to play</h2><p>Take turns placing your symbol on an empty square. Connect three horizontally, vertically or diagonally to score a point. A full board with no winner is a draw. The starting player rotates each round.</p><p>Choose Solo to play the computer on a 3 × 3 board. You are × and the computer is ○. Choose Local to pass one device around. For Wi-Fi, open the same server address on every device. Create a room, share the code and start when everyone joins.</p><button class="primary" id="close">Got it</button></dialog>
 <script src="rules.js"></script><script src="game.js"></script>
 </body></html>

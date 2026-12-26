@@ -2,7 +2,7 @@
 
 ![Zero Chokadi game poster showing crosses and rings on a three-by-three board](docs/poster.png)
 
-Play tic-tac-toe with **2–10 players**. Share a single screen or host a room on your local Wi-Fi. Each player gets a different symbol and colour. The board grows with your group, but the goal stays the same. Connect three to win.
+Play tic-tac-toe against the computer or with **2–10 players**. Share a single screen or host a room on your local Wi-Fi. Each player gets a different symbol and colour. The board grows with your group, but the goal stays the same. Connect three to win.
 
 ## Quick start
 
@@ -12,6 +12,14 @@ Play tic-tac-toe with **2–10 players**. Share a single screen or host a room o
 git clone https://github.com/Vivek27pro/Zero-Chokadi.git
 cd Zero-Chokadi
 ```
+
+**Solo** — Open `index.html`, select **Solo**, choose a difficulty and press **Play as ×**. You play X against O on a 3 × 3 board. You start the first round. The computer starts the second. No server is required.
+
+| Difficulty | Computer strategy |
+| --- | --- |
+| Easy | Picks a random empty square |
+| Medium | Wins immediately when possible, otherwise blocks an immediate threat or plays randomly |
+| Hard | Uses minimax to evaluate every continuation and guarantee at least a draw |
 
 **One device** — Open `index.html` in a modern browser, choose **Local**, select the player count and press **Start game**. Pass the device after each move. No installation is needed.
 
@@ -82,7 +90,7 @@ The browser uses HTML, CSS and vanilla JavaScript. The Node.js server checks pla
 node test.js
 ```
 
-The test suite checks all 255,168 completed two-player game sequences and exercises rooms of every size from 2 to 10. It checks host permissions, full rooms, illegal moves, scoring, round rotation and host transfer. The room tests call the server handler directly. To test networking, join a room from a second device and play a round.
+The tests check bot tactics and every human response to the Hard bot with either side starting. The test suite also checks all 255,168 completed two-player game sequences and exercises rooms of every size from 2 to 10. It checks host permissions, full rooms, illegal moves, scoring, round rotation and host transfer. The room tests call the server handler directly. To test networking, join a room from a second device and play a round.
 
 ## Author
 

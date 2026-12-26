@@ -3,17 +3,35 @@ const marks=['×','○','△','✦','□','♥','◆','☀','♣','☾']
 const colors=['#c1f96a','#bb9bff','#ff987b','#75defa','#ffcf57','#ff8fc8','#6beac4','#fff18f','#afaaff','#fff']
 const offline=location.protocol==='file:'
 let mode='create',count=4,room=null,local=false,pending=false,poll=null
+let level='Medium',botTimer
+const strategies={
+  Easy:'The computer picks a random empty square.',
+  Medium:'The computer takes a win or blocks yours when it can.',
+  Hard:'The computer plans every move. Can you force a draw?'
+}
+function setLevel(value){
+  level=value
+  for(const button of document.querySelectorAll('#levels button')){
+    button.setAttribute('aria-pressed',button.textContent===level)
+    button.onclick=()=>setLevel(button.textContent)
+  }
+  $('#strategy').textContent=strategies[level]
+}
+setLevel(level)
 function choose(m){
+  const onDevice=m==='local'||m==='solo'
+  $('#difficulty').hidden=m!=='solo'
+
   mode=m
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.mode===m))
-  $('#title').textContent={local:'Pass & play',join:'Join your friends',create:'Create a room'}[m]
-  $('#identity').hidden=m==='local'
-  $('#name').required=m!=='local'
+  $('#title').textContent={solo:'Play the computer',local:'Pass & play',join:'Join your friends',create:'Create a room'}[m]
+  $('#identity').hidden=onDevice
+  $('#name').required=!onDevice
   $('#codeLabel').hidden=m!=='join'
   $('#code').required=m==='join'
-  $('#picker').hidden=m==='join'
-  $('#submit').textContent={local:'Start game →',join:'Join room →',create:'Create room →'}[m]
-  $('#submit').disabled=offline&&m!=='local'
+  $('#picker').hidden=m!=='local'
+  $('#submit').textContent={solo:'Play as × →',local:'Start game →',join:'Join room →',create:'Create room →'}[m]
+  $('#submit').disabled=offline&&!onDevice
   $('#offline').hidden=!$('#submit').disabled
   $('#error').textContent=''
 }
@@ -68,10 +86,10 @@ async function request(action,index){
 }
 $('form').onsubmit=e=>{
   e.preventDefault()
-  if(mode!=='local')return request(mode)
+  if(mode!=='local'&&mode!=='solo')return request(mode)
   if(pending)return
   local=true
-  room={names:Array.from({length:count},(_,i)=>'Player '+(i+1)),count,state:fresh(count)}
+  room=mode==='solo'?{solo:true,me:0,names:['You','Computer'],count:2,state:fresh(2)}:{names:Array.from({length:count},(_,i)=>'Player '+(i+1)),count,state:fresh(count)}
   render()
 }
 function person(i,lobby){
@@ -98,6 +116,7 @@ function inviteBase(){
   return ['localhost','127.0.0.1'].includes(location.hostname)&&room.lan?room.lan:location.origin
 }
 function render(){
+  clearTimeout(botTimer)
   const s=room?.state
   $('#home').hidden=!!room
   $('#lobby').hidden=!room||!!s
@@ -115,8 +134,15 @@ function render(){
     return
   }
   const p=s.turn
-  $('#round').textContent='ROUND '+s.round+'  /  '+(local?'LOCAL':'ROOM '+room.id)
-  $('#turn').textContent=s.done?(s.line.length?room.names[p]+' wins!':'Draw!'):(room.me===p?'Your turn':room.names[p]+'’s turn')+'  '+marks[p]
+  if(room.solo&&!s.done&&p===1){
+    botTimer=setTimeout(()=>{
+      if(room?.state!==s||s.done||s.turn!==1)return
+      play(s,botMove(s,level))
+      render()
+    },450)
+  }
+  $('#round').textContent='ROUND '+s.round+'  /  '+(room.solo?'SOLO · '+level.toUpperCase():local?'LOCAL':'ROOM '+room.id)
+  $('#turn').textContent=s.done?(s.line.length?(room.solo&&p===0?'You win!':room.names[p]+' wins!'):'Draw!'):(room.me===p?'Your turn':room.solo?'Computer is thinking…':room.names[p]+'’s turn')+'  '+marks[p]
   $('#turn').style.color=s.done&&!s.line.length?'white':colors[p]
   $('#details').textContent='3 in a row  ·  Draws '+s.draws
   $('#scores').replaceChildren(...room.names.map((_,i)=>person(i,false)))
@@ -131,10 +157,10 @@ function render(){
     b.textContent=marks[v]||''
     b.style.color=colors[v]||''
     b.classList.toggle('won',s.line.includes(i))
-    b.disabled=s.done||v!==null||(!local&&room.me!==p)
+    b.disabled=s.done||v!==null||((!local||room.solo)&&room.me!==p)
     b.setAttribute('aria-label','Square '+(i+1)+', '+(room.names[v]||'empty'))
     b.onclick=()=>{
-      if(local){play(s,i);render()}
+      if(local){if(!room.solo||s.turn===0){play(s,i);render()}}
       else request('move',i)
     }
     return b
