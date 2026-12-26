@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Chokadi · Multiplayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong><span class="logo">×○</span> Zero Chokadi</strong><button id="help">? &nbsp; How to play</button></header>
+<main>
+<section id="home">
+<div class="hero">
+<small>✦ &nbsp; MULTIPLAYER &nbsp; / &nbsp; 2–10 PLAYERS</small>
+<h1>Zero<br><em>Chokadi</em></h1>
+<p>Three in a row wins. Play together on one screen or invite friends on your Wi-Fi.</p>
+<div class="art" aria-hidden="true"><i>×</i><i>○</i><i>△</i><i>✦</i></div>
+</div>
+<div class="panel">
+<nav><button data-mode="create">Create room</button><button data-mode="join">Join room</button><button data-mode="local">Local</button></nav>
+<form>
+<h2 id="title"></h2>
+<label id="identity">Your name<input id="name" maxlength="16" autocomplete="nickname" placeholder="Enter your name"></label>
+<label id="codeLabel">Room code<input id="code" maxlength="6" pattern="[a-fA-F0-9]{6}" placeholder="A1B2C3"></label>
+<div id="picker">Players<div id="counts"></div><p id="hint"></p></div>
+<button class="primary" id="submit"></button>
+<p id="offline" hidden>For Wi-Fi rooms, open this folder in VS Code, press F5 and use the Wi-Fi address printed in Terminal.</p>
+</form>
+</div>
+</section>
+<section id="lobby" class="panel" hidden>
+<small>WI-FI ROOM</small><div class="row"><h2 id="pin"></h2><button id="copy">Copy invite</button></div>
+<p id="address"></p><h3 id="occupancy"></h3><div id="seats"></div>
+<button class="primary" id="start">Start game →</button>
+</section>
+<section id="match" hidden>
+<div class="panel arena"><small id="round"></small><h2 id="turn" aria-live="polite"></h2><div id="board"></div><button class="primary" id="next">Next round →</button></div>
+<aside class="panel"><small>SCOREBOARD</small><h3 id="details"></h3><div id="scores"></div><button id="manage">Back to lobby</button></aside>
+</section>
+<p id="error" role="alert"></p>
+<button id="leave" hidden>← Leave room</button>
+</main>
+<dialog><h2>How to play</h2><p>Take turns placing your symbol on an empty square. Connect three horizontally, vertically or diagonally to score a point. A full board with no winner is a draw. The starting player rotates each round.</p><p>Choose Local to pass one device around. For Wi-Fi, open the same server address on every device. Create a room, share the code and start when everyone joins.</p><button class="primary" id="close">Got it</button></dialog>
+<script src="rules.js"></script><script src="game.js"></script>
+</body></html>

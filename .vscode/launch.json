@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "type": "node",
+    "request": "launch",
+    "name": "Zero Chokadi",
+    "program": "${workspaceFolder}/server.js",
+    "console": "integratedTerminal"
+  }]
+}
